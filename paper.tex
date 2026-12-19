@@ -1,0 +1,711 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=28mm,right=28mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,multirow,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={A matching distribution with local codegree bounds},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.21}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-random-matchings}{\texttt{github.com/Javilop/erdos-719-random-matchings}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\ifodd#1\relax\newpage\else\par\medskip\fi\sect{#1}{#2}}
+\newcommand{\tta}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\proofend}{\hfill$\square$}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\cl}{\mathcal L}
+\newcommand{\clow}{\mathcal A}
+\newcommand{\fil}{\mathcal G}
+\newcommand{\bigsect}[2]{\newpage\sect{#1}{#2}}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{6pt}
+\setlength{\belowdisplayshortskip}{6pt}
+
+
+
+{\fontsize{21}{26}\selectfont\raggedright\bfseries\color{ink}
+A matching distribution\\with local codegree bounds\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+\medskip
+\heading{Abstract}
+We round a fractional matching in a hypergraph of bounded rank.
+One distribution gives a lower bound for each edge probability
+from the local weighted codegrees. It also gives a bound for the
+expected size from a sum of squares. Both bounds are explicit,
+with no minimum degree condition. We apply them to covers by
+codimension-one faces and to the Erdős--Sauer decomposition problem.
+
+\sect{1}{The distribution}
+Let $H$ be a finite multihypergraph on $V$ with nonempty edges
+of size at most $k$, where $k\ge2$. Let $y$ be a fractional matching.
+Write
+\[
+  \ell_v=\sum_{f\ni v}y_f\le 1,\qquad
+  c_{vu}=\sum_{f\ni v,u}y_f\quad(v\ne u),\qquad Y=\sum_f y_f.
+\]
+We may omit edges of weight zero and suppose $Y>0$.
+Call the edges and all singleton vertices \emph{events}. The
+first two parameters below describe the effect of an event $g$ on the
+incident weights at a vertex $v$ outside $g$. We also record their
+squared codegree sum.
+\[
+ B_v=\max_{g\not\ni v}\sum_{\substack{f\ni v\\f\cap g\ne\emptyset}}y_f,
+ \quad b_v=\max_{g\not\ni v}|\{u\in g:c_{vu}>0\}|,
+ \quad D_v=\sum_{u\ne v}c_{vu}^2 .
+\]
+An empty maximum is zero. In particular $b_v\le k$ and
+$B_v\le\min(1,b_v\max_{u\ne v}c_{vu})$.
+Put $a=k-1$ and define
+\[
+ \cl_k(B)=\int_0^1\frac{dz}
+  {1+u+\frac{a}{\sqrt{k}}\sqrt{(1-B)u+u^2/8}},
+ \qquad u=B(z^{-a}-1).
+\]
+When $B=0$ the integrand is identically one. Everywhere below
+use the right limit at $z=0$.
+
+\heading{Theorem 1}
+There is a distribution on matchings $M$ in $H$ such that
+simultaneously for all edges $e$ and all $B\in[\max_{v\in e}B_v,1]$,
+\begin{equation}
+ \Prb(e\in M)\ge y_e\cl_k(B).
+ \label{eq:local}
+\end{equation}
+The same distribution satisfies Theorem~2. In particular, different
+edges can use different values of $B$.
+
+\bigsect{2}{A bound from sums of squares}
+For $\kappa\ge2$ and $R\ge0$ put
+\[
+ \phi_\kappa(x)=\frac{2}{2+\kappa x+
+ \sqrt{\kappa^2x^2+4(\kappa-1)x}},\qquad
+ \clow_{k,\kappa}(R)=\int_0^1\phi_\kappa\big(R(z^{-a}-1)\big)\,dz .
+\]
+
+\heading{Theorem 2}
+The distribution in Theorem~1 satisfies
+\begin{equation}
+ \E |M|\ge Y\clow_{k,k}(R),\qquad
+ R=\frac{\sum_v b_vD_v}{k(k-1)Y}.
+ \label{eq:avg}
+\end{equation}
+More generally, assign arbitrary profits $q_f\ge0$ to the edges.
+Put $W=\sum_f q_f y_f>0$ and $A_v=\max_{f\ni v}q_f$.
+For any real $\kappa\ge2$ with $\kappa W\ge\sum_v A_v\ell_v$,
+\begin{equation}
+ \E\sum_{f\in M}q_f\ge W\clow_{k,\kappa}(R_q),\qquad
+ R_q=\frac{\sum_v A_v b_v D_v}{(k-1)\kappa W}.
+ \label{eq:profit}
+\end{equation}
+Taking $q_f=1$ and $\kappa=k$ gives~\eqref{eq:avg}.
+Both bounds in this theorem allow an upper bound in place of
+$R$ or $R_q$ by monotonicity of $\phi_\kappa$.
+
+\heading{Why two estimates}
+For a linear $k$-uniform hypergraph,
+$\sum_vD_v=k(k-1)\sum_f y_f^2$.
+Thus~\eqref{eq:avg} allows $R=(\max b_v)\sum_f y_f^2/Y$ even
+when a few weights remain large. Here is a connected example where \emph{every} perfect fractional
+packing has a large weight. Take all four-sets on $n\ge8$ points
+and all four-sets on five points, sharing exactly a triple $S$ of
+ground points. In the small block write $x_i$ for the weight of the row
+omitting $i$. The triples confined to the small block force
+$x_i+x_j=1$ for every pair except the complement of $S$. The graph of these
+equations is connected and has a triangle. Thus all $x_i=1/2$,
+saturating $S$. In the large block give weight $t_j$ to rows containing $j$
+points of $S$. Set $t_3=0$ and solve in descending order
+\[
+  (3-j)t_{j+1}+(n-6+j)t_j=1 \qquad (j=2,1,0).
+\]
+These are the face equations. They give $0\le t_j\le1/(n-6)$,
+since $t_2=1/(n-4)$ and $t_1\le 1/(n-5)$. Consequently
+$\sum_f y_f^2/Y\le 1/(n-6)+5/(\binom n3+9)$ tends to zero
+while $\max_f y_f\ge1/2$ is unavoidable for perfect packings.
+
+\heading{Proof idea}
+We choose at most one edge in a step. Each live vertex has exactly
+the same chance of being removed. We divide surviving weights by
+their edge survival probability relative to vertex survival.
+Conditioning one step at a time on the survival of an edge gives
+the marginal bound. Keeping just one vertex alive makes each
+incident weight a martingale and gives the second estimate.
+
+\bigsect{3}{One random process}
+Fix a real $h>0$ with $h|V|<1$ and $hk<1$. Set
+\[
+ r=\frac{1-kh}{1-h},\qquad \delta=1-r=\frac{ah}{1-h},
+ \qquad s_j=r^j .
+\]
+At step zero all vertices are live and $w_f=y_f$. An edge is
+live as long as all of its vertices are live. Deleted edges have
+weight zero. In the state just before step $j$ write
+\[
+   L_v=\sum_{f\ni v}w_f,\qquad M_f=\max_{v\in f}L_v .
+\]
+In each step use the following disjoint possibilities.
+\begin{enumerate}
+\item Every live edge $f$ has rate $p_f=w_f/M_f$. For each live
+vertex $v$ add a separate discard event $\{v\}$ of rate
+$1-\sum_{f\ni v}p_f$. These rates are nonnegative since $M_f\ge L_v$
+for $f\ni v$. Distinguish a discard from the choice of a singleton
+edge.
+\item Choose an event $g$ with probability $hp_g$, doing nothing
+with the remaining probability. Every live vertex is hit at rate
+one and every event is nonempty, so the sum of rates is at most
+$|V|$. If an edge is chosen, add it to $M$. Delete all vertices
+in the chosen event and the edges meeting it.
+\item For every live edge $f$ before the step, let
+$d_f=\sum_{g:g\cap f\ne\emptyset}p_g$ and $r_f=(1-hd_f)/(1-h)$.
+Compute both from the state before the choice. If $f$ survives,
+replace its weight by $w_f/r_f$, also in a step with no event.
+\end{enumerate}
+Here and below the rates in sums over $g$ include discards.
+Since $1\le d_f\le |f|\le k$, we have $r\le r_f\le1$. In particular
+\begin{equation}
+     s_jw_f(j)\le y_f,
+     \qquad s_jL_v(j)\le \ell_v .
+ \label{eq:det}
+\end{equation}
+At each step the conditional probability of survival of a live
+vertex is $1-h$. Thus all vertices eventually disappear almost
+surely. We extend the process by empty steps. Its output $M$
+is a matching since a chosen edge immediately loses all its
+vertices.
+
+\bigsect{4}{Keeping one edge alive}
+Fix an edge $e$ of positive initial weight and a value $B$ as in
+Theorem~1. Under a new law $\Q_e$ condition each step on $e$
+surviving that step. This changes every transition out of a
+state by dropping all events meeting $e$ and dividing the other
+probabilities by $1-hd_e$. This factor can vary with the history.
+
+On any path of $j$ steps keeping $e$ alive, its original probability
+equals its $\Q_e$ probability times the product of those $j$ survival
+probabilities. The product times $w_e(j)$ is exactly $(1-h)^jy_e$.
+Consequently
+\begin{equation}
+ \Prb(\text{$e$ chosen at step $j$})=
+ h(1-h)^j y_e\,\E_e[1/M_e(j)] .
+ \label{eq:path}
+\end{equation}
+The expectation on the right is under $\Q_e$.
+Write $\fil_j$ for the history just before step $j$, let $s=s_j$
+and put $z_f=sw_f$ and $Z_v=sL_v$.
+A prime on a state variable denotes its next value.
+
+For $v\in e$ and live $f\ni v$, let $d_{ef}$ be the rate of events
+hitting both $e$ and $f$. Since $d_f\ge d_{ef}\ge1$ and $d_e\ge1$,
+\[
+ \Q_e(f\text{ survives the step}\mid\fil_j)
+ =1-\frac{h(d_f-d_{ef})}{1-hd_e}
+ \le r_f+\frac{h(d_{ef}-1)}{1-h}.
+\]
+On survival $z'_f=rz_f/r_f$. Summing gives
+\[
+ \E_e[Z'_v\mid\fil_j]\le
+ r Z_v+\frac{h}{1-h}\sum_{f\ni v} z_f(d_{ef}-1)
+ \le r Z_v+\delta B .
+\]
+Indeed, the sum equals the sum over events hitting $e$ but missing
+$v$ of their rate times the normalized weight they delete at $v$.
+This weight is at most $B$ by~\eqref{eq:det}, and the total rate
+is $d_e-1\le a$. Also, pathwise,
+\begin{equation}
+    0\le Z_v-Z'_v\le B+\delta .
+ \label{eq:jump}
+\end{equation}
+The event deletes at most $B$ and the survivors shrink by a factor
+$r/r_f\in[r,1]$, costing at most $\delta Z_v\le\delta$.
+
+\bigsect{5}{A comparison with equal means}
+For each $v\in e$, on the same histories construct a variable
+$Y_v\in[Z_v,1]$ starting at one, with
+\[
+  \E_e[Y'_v\mid\fil_j]=rY_v+\delta B .
+\]
+This construction is only for the analysis. If $Y_v\le B$,
+use the stated conditional mean as the deterministic value of
+$Y'_v$. It is at least $Y_v$, hence at least $Z'_v$.
+
+If $Y_v>B$, put $D=Y_v-Z_v$, $L=Z_v-Z'_v$, and
+$d=\delta(Y_v-B)$. The previous section gives
+\[
+  D+\E_e[L\mid\fil_j]\ge d+rD\ge d .
+\]
+Use the decrement $\Delta_v=Y_v-Y'_v$ given by
+\[
+  \Delta_v=\min(d,D)+\theta L,\qquad
+  \theta=\frac{\pos{d-D}}{\E_e[L\mid\fil_j]}
+\]
+with $\theta=0$ when the denominator vanishes. Then
+$0\le\theta\le 1$ and $0\le\Delta_v\le D+L$, so
+$Y'_v\ge Z'_v$. The conditional mean decrement is $d$, and
+$\Delta_v\le B+2\delta$ by~\eqref{eq:jump}.
+We obtain in both regimes
+\begin{align}
+ \Var_e(Y'_v\mid\fil_j)&\le
+       (B+2\delta)\delta\pos{Y_v-B},\label{eq:var}\\
+ \Cov_e(Y'_v,Y'_u\mid\fil_j)&\ge-\delta^2\qquad (v\ne u).
+ \label{eq:cov}
+\end{align}
+For the second bound, if either update is deterministic the
+covariance vanishes. Otherwise the two decrements are nonnegative
+and have conditional means at most $\delta$.
+
+Put $c=1-B$. All $Y_v$ have mean $\mu_j=B+cs$ at step $j$.
+By total covariance, each pair covariance at the next step
+is at least $r^2$ times the present covariance minus $\delta^2$.
+It follows from the common deterministic start that the pair
+covariances are at least
+\[
+   -\frac{\delta^2}{1-r^2}\ge-\delta .
+\]
+
+\bigsect{6}{From dispersion to the largest load}
+Define
+\[
+  t_j=\frac{B+2\delta}{r}(s^{-1}-1),\qquad
+  F(t)=ct+t^2/8 .
+\]
+We claim $\Var_e(Y_v)\le s^2F(t_j)$ at every step $j$. For $j=0$
+this is immediate. Under the induction hypothesis Cauchy--Schwarz
+gives
+\[
+  \E_e\pos{Y_v-B}
+   \le \frac{s}{2}\left(c+\sqrt{c^2+ct_j+t_j^2/8}\right)
+   \le s(c+t_j/4).
+\]
+Using total variance and~\eqref{eq:var} we conclude
+\[
+ \frac{\Var_e(Y'_v)}{(rs)^2}
+ \le F(t_j)+\frac{(B+2\delta)\delta}{r^2s}(c+t_j/4)
+ \le F(t_{j+1}).
+\]
+The coefficient multiplying $F'(t_j)$ is $t_{j+1}-t_j$ and
+$F$ is convex. This proves the claim.
+
+Write $l=|e|$ and $\bar Y=l^{-1}\sum_{v\in e}Y_v$. For any $l$
+numbers, subtracting their mean gives
+\[
+   \max_{v\in e} Y_v-\bar Y\le
+   \sqrt{\frac{l-1}{l}\sum_{v\in e}(Y_v-\bar Y)^2}.
+\]
+Indeed the vector of deviations has zero sum, so one can subtract
+$1/l$ from every coordinate of the unit vector extracting its
+largest entry, then apply Cauchy--Schwarz. Also,
+\[
+ \E_e\sum_{v\in e}(Y_v-\bar Y)^2
+   =\frac{1}{l}\sum_{\{u,v\}\subset e}\E_e(Y_v-Y_u)^2
+   \le(l-1)(s^2F(t_j)+\delta).
+\]
+Here the sum runs over unordered pairs. Using $Z_v\le Y_v$ and
+Jensen's inequality for the square root gives
+\begin{equation}
+ \E_e M_e(j)\le \frac{\mu_j}{s}
+       +\frac{k-1}{\sqrt{k}}\sqrt{F(t_j)+\delta/s^2}.
+ \label{eq:maximum}
+\end{equation}
+We used $(l-1)/\sqrt{l}\le(k-1)/\sqrt{k}$. The formula includes
+singleton edges. Jensen for the reciprocal now gives a lower
+bound in~\eqref{eq:path} by taking the reciprocal of the right side
+of~\eqref{eq:maximum}.
+
+\bigsect{7}{Keeping one vertex alive}
+For a vertex $v$, let $\Q^v$ condition each step on $v$ surviving.
+Because the factor $1-h$ is constant, this law on histories of
+length $j$ equals the original law conditioned on $v$ living to
+step $j$. Write $\E^v$ and $\Var^v$ for expectation and variance.
+
+For $f\ni v$, the conditional survival probability of a live $f$
+in its next step under $\Q^v$ is $r_f$. Thus $w_f$ is a martingale
+under this law. In particular $L_v$ and every codegree
+$C_{vu}=\sum_{f\ni v,u}w_f$ are martingales of means $\ell_v$
+and $c_{vu}$, and~\eqref{eq:det} implies
+\[
+       \E^v C_{vu}^2\le c_{vu}^2/s .
+\]
+Conditioned on $\fil_j$, $L'_v$ equals a fixed sum
+$\sum_{f\ni v}w_f/r_f$ over live incident edges, less the loss
+from the chosen event. For an event $g$ outside $v$ the loss
+is at most
+\[
+  r^{-1}\sum_{u\in g} C_{vu}.
+\]
+The square of this sum before the factor $r^{-1}$ is at most
+$b_v\sum_{u\in g}C_{vu}^2$. The null event incurs no loss.
+Using the second moment of the loss to bound its variance,
+\begin{align*}
+ \Var^v(L'_v\mid\fil_j)
+ &\le\frac{hb_v}{(1-h)r^2}
+ \sum_{g\not\ni v}p_g\sum_{u\in g} C_{vu}^2\\
+ &\le\frac{hb_v}{(1-h)r^2}\sum_{u\ne v} C_{vu}^2 .
+\end{align*}
+The original rates through each $u$ sum to at most one. Taking
+expectations and adding variances of the martingale increments
+gives
+\begin{equation}
+  \Var^v L_v(j)\le \frac{b_vD_v}{ar}(s^{-1}-1).
+  \label{eq:under}
+\end{equation}
+In fact the increase of $s_j^{-1}$ in a step is $\delta/(rs)$
+and $h/(1-h)=\delta/a$.
+
+\bigsect{8}{Charging excess load}
+Fix a real $t\ge1$ for this step. In every state,
+\begin{equation}
+ \sum_{f\ \mathrm{live}} q_f\frac{w_f}{M_f}
+ \ge\frac{1}{t}\left(\sum_f q_fw_f-\sum_v A_v\pos{L_v-t}\right).
+ \label{eq:excess}
+\end{equation}
+For a live edge, $1-t/M_f\le\sum_{v\in f}\pos{1-t/L_v}$.
+Multiply by $q_fw_f$, sum, and use
+$\sum_{f\ni v}q_fw_f\le A_v L_v$. Vertices of load zero contribute
+zero.
+
+If $X\ge0$ has mean $\ell\in(0,1]$ and variance at most $\ell Z$,
+then
+\[
+ \E\pos{X-t}\le\ell g_t(Z),\qquad
+ g_t(Z)=\min\left(1,\frac{\sqrt{(t-1)^2+Z}-(t-1)}{2}\right).
+\]
+For $g_t(Z)=1$ use $\E X$. Otherwise, with $g=g_t(Z)$,
+Cauchy--Schwarz on $|X-t|$ gives the bound
+$(\sqrt{(t-\ell)^2+\ell Z}-(t-\ell))/2$.
+It is at most $\ell g$, since
+$Z=4g(g+t-1)\le4g(\ell g+t-\ell)$.
+
+Under the original law the expected first sum inside parentheses
+in~\eqref{eq:excess} is $(1-h)^j W$, by keeping one vertex of
+each edge alive. For the excess sum apply~\eqref{eq:under} and
+use the concavity of $g_t$ with masses $A_v\ell_v$.
+Complete them to $\kappa W$ by adding mass at zero.
+Ignoring vertices with $\ell_v=0$, we get
+\begin{align*}
+ (1-h)^{-j}\sum_v A_v\E\pos{L_v-t}
+  &=\sum_v A_v\E^v\pos{L_v-t}\\
+ &\le\sum_v A_v\ell_v\,g_t\left(
+       \frac{b_vD_v}{a\ell_v r}(s^{-1}-1)\right)\\
+ &\le\kappa W g_t(x),\qquad x= R_q(s^{-1}-1)/r .
+\end{align*}
+It follows that the expected profit in step $j$ is at least
+$h(1-h)^j W(1-\kappa g_t(x))/t$.
+
+\bigsect{9}{The choice of threshold and the limit}
+If $x=0$, use $t=1$. Otherwise write $p=\phi_\kappa(x)$.
+Then $0<p<1$ and
+\[
+  (1-p)^2=p(\kappa-p)x .
+\]
+Take
+\[
+ g=\frac{1-p}{2(\kappa-p)},\qquad t=1-g+\frac{x}{4g}.
+\]
+Since $x/(4g)=(\kappa-p)g/p$ and $\kappa\ge2$, we have $t\ge1$.
+Also $g_t(x)=g$ since $x=4g(g+t-1)$ and $g<1$.
+Direct substitution gives $(1-\kappa g)/t=p$.
+This proves the finite-step lower bound
+\[
+ h(1-h)^j W\phi_\kappa\big(R_q(s_j^{-1}-1)/r\big)
+\]
+for the expected profit.
+
+\heading{A common law for all the bounds}
+Choose any sequence $h\downarrow0$ satisfying Section~3. The laws
+of the output matchings lie in a finite-dimensional compact
+simplex, so take a converging subsequence. For each fixed edge and
+admissible $B$, sum~\eqref{eq:path} using~\eqref{eq:maximum}.
+For any fixed profits and $\kappa$ sum the finite-step profit bound.
+In both sums the coefficients $h(1-h)^j$ are the lengths of
+successive intervals with right endpoints $z_j=(1-h)^j$.
+The mesh is at most $h$. Uniformly for $z_j\ge\varepsilon>0$,
+\[
+ s_j=z_j^{\log r/\log(1-h)},\qquad
+ \sup_{z_j\ge\varepsilon}|s_j-z_j^a|\longrightarrow0 .
+\]
+In particular $\mu_j/s_j$ differs from $1+B(z_j^{-a}-1)$
+by $o(1)$ and $t_j$ differs from $B(z_j^{-a}-1)$ by $o(1)$
+uniformly in this range. The Riemann sums over this range tend
+to the respective integrals from $\varepsilon$ to one.
+Discarding the other nonnegative terms and then taking
+$\varepsilon\downarrow0$ proves~\eqref{eq:local}
+and~\eqref{eq:profit}. The chosen subsequence depends only on
+$H,y$ and $k$. The same limiting law therefore works for every
+one of the choices above.\proofend
+
+\bigsect{10}{Packing and covering faces}
+Let $\F$ be any nonempty family of distinct $k$-sets, called rows.
+The faces of a row are its $(k-1)$-subsets. Form $H$ with one
+vertex for each face in the union of the shadows, and one edge
+per row consisting of its $k$ faces. Let $N$ be the number of these
+vertices. Write $\tau$ for the minimum number of faces meeting
+every row by containment, $\nu$ for the maximum size of a face-disjoint
+packing, and $\nu^*$ for the maximum fractional packing weight.
+These are the parameters studied in~\cite{az,basit}.
+
+Here $H$ is linear and $b_v\le2$. Indeed, let $v$ be a face
+and $U$ a row not containing $v$. A face of $U$ that coexists with
+$v$ in a row must share $k-2$ points with $v$. This requires
+$|U\cap v|=k-2$ and leaves just two choices. Discards also
+satisfy the bound. For any fractional packing $y$ of weight $Y>0$,
+write
+\[
+  \eta=\max_f y_f,\qquad \rho=\frac{\sum_f y_f^2}{Y}.
+\]
+It follows from the theorems that
+\begin{equation}
+ \nu\ \ge\ Y\max\{\cl_k(B),\clow_{k,k}(R)\}
+ \quad\text{for }\min(1,2\eta)\le B\le 1,\quad R\ge 2\rho .
+ \label{eq:face}
+\end{equation}
+
+\heading{Corollary 3}
+In each line of the table, let $y$ have the listed property.
+Either one of the last two conditions suffices for the stated
+conclusion.
+\begin{center}
+\begin{tabular}{clccc}
+\toprule
+$k$ & Property & Conclusion & $\eta\le$ & $\rho\le$\\
+\midrule
+3 & $Y=N/3$ & $\tau\le 2\nu$ & $1/283$ & $1/451$\\
+4 & $Y=N/4$ & $\tau\le 3\nu$ & $1/221$ & $1/370$\\
+4 & $Y=\nu^*$ & $\tau\le 3\nu$ & $1/502000$ & $1/760000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last line requires no perfect fractional packing.
+In the first two lines, if every face occurs in exactly $D$ rows,
+assign $y_f=1/D$. The first numerical column then applies at
+$D\ge283$ for triples or $D\ge221$ for four-sets.
+The conditions are sufficient, without a claim of sharpness.
+
+\bigsect{11}{Proof of Corollary 3}
+For $k=3$, colour each point independently and uniformly with
+two colours. Pairs of the same colour cover all triples, so
+$\tau\le N/2$. For $k=4$, use independent uniform colours in
+$\mathbb Z/3\mathbb Z$. Take monochromatic triples and triples
+with two points of colour $i$ and one of colour $i+1$. Every
+four-set contains one of these triples. For multiplicities
+$2,2$ exactly one direction between the colours is cyclic, and
+for $2,1,1$ the successor of the repeated colour occurs.
+This gives $\tau\le4N/9$. Thus the first two lines follow
+from~\eqref{eq:face} once the respective integral bounds are
+$3/4$ and $16/27$.
+
+For the third line we use $\tau\le(20/7)\nu^*$ of Davis and
+contributors~\cite{davis}. We include the argument to specify
+its scope. On a five-cycle with an extra point, mark the triples
+consisting of a cycle edge and the extra point, and the triples
+of cycle vertices inducing exactly one edge. There are ten
+marked triples and each four-set contains two. Indeed four cycle
+vertices induce a path with two triples of the second kind. With
+the extra point the three cycle vertices induce either one or two
+edges, giving two marks in either case.
+
+Give each ground point an independent sequence of uniform labels
+from these six points. Mark a triple if at its first nonconstant
+coordinate its labels form a marked triple of the template.
+The probability is $60/(6^3-6)=2/7$. At the first nonconstant
+coordinate of a four-set, distinct labels give two marks. With
+repetitions, multiplicities $2,1,1$ give at most two, $2,2$ give
+none, and $3,1$ leaves just the constant triple eligible later.
+
+By linear programming duality take an optimal fractional face
+cover $x$ of weight $\nu^*$. Induct on the number of rows,
+starting with the empty family. If $x_v\ge7/20$, buy $v$ and
+delete its rows. The remaining fractional cover has cost at
+most $\nu^*-7/20$, so induction pays for this choice. Otherwise
+each row has at least three faces in the support of $x$. Every
+supported face is saturated by an optimal fractional packing,
+so there are at most $4\nu^*$ such faces. The unmarked supported
+faces cover the family at expected cost at most $(20/7)\nu^*$.
+Thus an integral lower bound of $20/21$ in~\eqref{eq:face} suffices.
+Section~13 certifies the numerical inequalities.\proofend
+
+\bigsect{12}{The decomposition and the scale of the error}
+Let $G$ be a three-uniform hypergraph with $h_0$ edges on $n$
+points. Let $\F$ be its family of tetrahedra, the four-sets
+all of whose triples belong to $G$. Denote by $T_n$ the largest
+size of a tetrahedron-free family on these points.
+The empty case gives $h_0\le T_n$. Otherwise
+\[
+   h_0-T_n\le \tau,\qquad
+   \text{number of parts from a maximum packing}= h_0-3\nu .
+\]
+Indeed deleting a cover destroys every tetrahedron, and taking
+each packed tetrahedron as a single part saves three parts.
+Either four-set line in Corollary~3 therefore implies the
+Erdős--Sauer bound~\cite{bloom,er} for $G$. More generally,
+any $y$ for which three times the right side of~\eqref{eq:face}
+is at least $h_0-T_n$ suffices. These are conditional results
+for rank three.
+
+\heading{Fractional edge colouring}
+In any nonempty hypergraph of rank at most $k$, let $D$ be its
+maximum degree and $C$ its maximum codegree. Taking $y_f=1/D$
+in Theorem~1 shows that its fractional chromatic index is at most
+\[
+     D/\cl_k\big(\min(1,kC/D)\big).
+\]
+Indeed, scale the probability of each matching by this quantity
+to obtain a fractional cover of the edges by matchings.
+
+\heading{Dependence on the parameters}
+For fixed $k,\kappa$, either error $1-\cl_k(x)$ or
+$1-\clow_{k,\kappa}(x)$, as $x\downarrow0$, is
+\[
+ \begin{cases}
+ O(\sqrt{x}) & k=2,\\
+ O(\sqrt{x}\log(1/x)) & k=3,\\
+ O(x^{1/(k-1)}) & k\ge4 .
+ \end{cases}
+\]
+For either integrand the deficit from one is at most
+$C_{k,\kappa}\min(1,\sqrt{x}\,z^{-a/2})$, directly from the
+denominator for $xz^{-a}\le1$ and trivially otherwise.
+Split the integral at $z=x^{1/a}$ to get the three estimates.
+
+\bigsect{13}{Integer verification}
+Each integrand used here increases with $z$. For the marginal
+integral this follows from $0\le B\le1$ and for the second
+integral from the formula for $\phi_k$. For $D$ from the table
+below we compare $\cl_k(2/D)$ or $\clow_{k,k}(2/D)$ with the
+listed target. On a mesh of length $1/L$, put $w=D i^a$ and
+$p=2(L^a-i^a)$ at $z=i/L$, $0<i<L$. The respective integrands are
+\[
+ \frac{w}{w+p+\sqrt{a^2 p(8(D-2)i^a+p)/(8k)}},
+ \qquad
+ \frac{2w}{2w+kp+\sqrt{k^2p^2+4apw}} .
+\]
+Use $Q=2^{40}$. For a radicand $A/B'$ take
+$m=\lfloor\sqrt{\lfloor Q^2 A/B'\rfloor}\rfloor$.
+Use $(m+1)/Q$ for the root in the denominator of a lower
+bound, then round the fraction down to a multiple of $1/Q$.
+The sum of these lower bounds for the interior terms divided
+by $L$ bounds the integral from below, as the left endpoint
+contributes zero. The opposite roundings and the right endpoint
+one give the upper bound. The lower bounds are strictly above
+the targets in all six entries.
+\begin{center}
+\begin{tabular}{ccrrr}
+\toprule
+$k$ & Target & $D$ for $\cl_k$ & $D$ for $\clow_{k,k}$ & $L$\\
+\midrule
+3 &$3/4$    &283    &451    &65536\\
+4 &$16/27$  &221    &370    &65536\\
+4 &$20/21$  &502000 &760000 &65536\\
+\bottomrule
+\end{tabular}
+\end{center}
+The repository contains this article, its source, the exact
+integer comparisons, finite path tests and instructions:
+\begin{center}
+\repo
+\end{center}
+Run \texttt{python3 -B checks/verify.py} from its root.
+These finite examples test the conditional laws by enumerating
+short histories with rational probabilities. They serve as checks
+on the analysis, which is proved for arbitrary finite inputs in
+Sections~3--9.
+
+\heading{Authorship}
+Javi Lopez directed this research. \mbox{OpenAI} Codex (GPT-6)
+provided extensive assistance in discovery, mathematical reasoning,
+programming, verification, writing and revision.
+
+\bigsect{14}{Relation to earlier bounds}
+Rödl's nibble and its extensions are surveyed in~\cite{survey}.
+Kahn's small-codegree condition for fractional packings and
+the auxiliary vertex deletions discussed by Spencer appear together
+in~\cite[pp.~9--10]{spencer}. In our process a common rate of
+vertex removal holds in every state. The rates of edges and the
+weights used to analyse them are different. The path identity
+in Section~4 and the martingales in Section~7 use this distinction.
+
+For regular linear hypergraphs the bound of Alon, Kim and
+Spencer~\cite{aks} already gives the power of the degree in
+Section~12 for $k\ge4$. For $k=3$ their stated error has the
+factor $\log^{3/2}D$ in place of $\log D$. Gould and Kelly~\cite{gk}
+use higher codegrees to obtain bounds for a wide range of
+parameters. Norin and Steiner~\cite[Theorem~9]{ns} give an
+explicit matching bound for uniformly small weighted codegrees
+and degrees close to one. Kahn~\cite{kahn} obtains an asymptotic
+bound for the stronger list colouring problem.
+Our results specify simultaneous local edge probabilities and
+a separate global estimate that can tolerate large individual
+codegrees. We use these for finite numerical criteria.
+
+\begingroup\small\raggedright\linespread{1.08}\selectfont
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+\bibitem{basit} A. Basit, D. McGinnis, H. Simmons, M. Sinnwell and S. Zerbib.
+\href{https://arxiv.org/abs/2110.10095}{Improved bounds on a generalization of Tuza's conjecture}.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erdős Problems, problem 719}.
+\bibitem{davis} C. Davis and contributors.
+\href{https://itsdavis.com/solved-conjectures/docs/erdos-sauer-research/}{Erdős--Sauer conjecture}. Solved conjectures,
+\href{https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/129cc053ea1fee2e2c9db2f75b855c92f4bc2283/docs/erdos-sauer-research.md}{snapshot 129cc05} accessed 19 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+\bibitem{aks} N. Alon, J.-H. Kim and J. Spencer.
+\href{https://www.cs.tau.ac.il/~nogaa/PDFS/aks7.pdf}{Nearly perfect matchings
+in regular simple hypergraphs}. Israel J. Math. \textbf{100} (1997), 171--187.
+\bibitem{gk} S. Gould and T. Kelly.
+\href{https://arxiv.org/abs/2511.11375}{Advancing the Rödl nibble:
+new bounds on matchings and the list chromatic index of hypergraphs}.
+arXiv:2511.11375.
+\bibitem{kahn} J. Kahn.
+\href{https://doi.org/10.1006/jcta.1996.0001}{Asymptotically good list-colorings}.
+J. Combin. Theory Ser. A \textbf{73} (1996), 1--59.
+\bibitem{survey} D. Y. Kang, T. Kelly, D. Kühn, A. Methuku and D. Osthus.
+Graph and hypergraph colouring via nibble methods: a survey.
+European Congress of Mathematics, EMS Press (2023), 771--823.
+\bibitem{ns} S. Norin and R. Steiner.
+\href{https://arxiv.org/abs/2610.05291v1}{A proof of the linear Hadwiger conjecture}.
+arXiv:2610.05291v1.
+\bibitem{spencer} J. Spencer.
+\href{https://cs.nyu.edu/~spencer/papers/stirlingtalk.pdf}{Modern probabilistic
+methods in combinatorics}. Printed pagination.
+\end{thebibliography}
+\endgroup
+\end{document}

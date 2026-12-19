@@ -1,0 +1,12 @@
+local   k=3 D=283 [54051454068031662,54052553579724973]/72057594037927936 > 3/4
+average k=3 D=451 [54051530169770161,54052629681463472]/72057594037927936 > 3/4
+local   k=4 D=221 [42728189589580077,42729289101273388]/72057594037927936 > 16/27
+average k=4 D=370 [42705387728286081,42706487239979392]/72057594037927936 > 16/27
+local   k=4 D=502000 [68627503615320828,68628603127014139]/72057594037927936 > 20/21
+average k=4 D=760000 [68627935847968668,68629035359661979]/72057594037927936 > 20/21
+Integral bounds: 6 strict lower comparisons, 4 upper comparisons
+Exact short histories: 8 inputs, [('compared', 1102), ('states', 743), ('transitions', 735)]
+Rejected process alterations: [('discard', 'vertex rate'), ('denominator', 'martingale'), ('null', 'martingale'), ('tilt', 'edge law'), ('jump', 'jump')]
+Cyclic assignments: 81 | first nonconstant H6 assignments: 1290
+Glued families: 19 orders, 7 direct face sums
+Rational threshold identities: 1200
